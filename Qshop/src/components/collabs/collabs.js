@@ -62,6 +62,7 @@ export const COLLABS = {
       { src: `${TD}/faces-contestants.webp`, caption: 'Faces of Till Dawn — the models' },
     ],
     partners: [
+      { name: 'UniHive Entertainment', links: [['Instagram', 'https://www.instagram.com/unihive.entertainment/'], ['TikTok', 'https://www.tiktok.com/@unihive.entertainment']] },
       { name: 'MCM', links: [['Instagram', 'https://www.instagram.com/mcmlive.26/'], ['TikTok', 'https://www.tiktok.com/@mcm.26']] },
       { name: 'METANOIA', links: [['Instagram', 'https://www.instagram.com/metanoiake/'], ['TikTok', 'https://www.tiktok.com/@metanoiake']] },
     ],
