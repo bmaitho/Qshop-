@@ -10,6 +10,9 @@ import { getCollab, isEnded } from './collabs';
 import '../hive/hive.css';
 
 export const TILL_DAWN_EVENT = 'till-dawn-2';
+const LP = '/collabs/till-dawn/lineup';
+// MCM's artist posters (Kash has none yet).
+const POSTERS = { Jaynacy: 'jaynacy', 'DJ Syd': 'dj-syd', 'Calvin the Curator': 'calvin', Cagirae: 'cagirae', 'DJ Godi': 'dj-godi', 'Mr. Tee': 'mr-tee', Kahush: 'kahush', Zanela: 'zanela', Mumelo: 'mumelo', 'MC Nate': 'mc-nate', 'Piccasso & Fringe': 'piccasso-fringe' };
 const MAP = 'https://www.google.com/maps/search/?api=1&query=Skate+City+Diamond+Plaza+Parklands+Nairobi';
 
 const Chip = ({ icon: Icon, children }) => (
@@ -86,13 +89,26 @@ export default function TillDawnEvent() {
         <H2 kicker="After party · 6PM – 3AM">The line-up</H2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-6">
           {c.lineup.map(([t, who]) => (
-            <div key={who} className="rounded-[20px] border border-white/10 bg-[linear-gradient(160deg,rgba(195,18,31,0.18),rgba(255,255,255,0.02))] px-4 py-4">
-              <p className="text-[11px] tracking-[0.2em] uppercase text-[#e7c65f]">{t}</p>
-              <p className="hive-display text-white text-xl font-extrabold mt-1">{who}</p>
+            <div key={who} className="rounded-[20px] overflow-hidden border border-white/10 bg-[linear-gradient(160deg,rgba(195,18,31,0.18),rgba(255,255,255,0.02))] flex flex-col">
+              {POSTERS[who]
+                ? <img src={`${LP}/${POSTERS[who]}.webp`} alt={`${who} — Till Dawn 2.0`} loading="lazy" className="w-full aspect-[4/5] object-cover object-top" />
+                : <div className="w-full aspect-[4/5] flex items-center justify-center bg-[radial-gradient(90%_70%_at_30%_20%,rgba(231,198,95,0.3),transparent_60%),radial-gradient(80%_60%_at_80%_90%,rgba(195,18,31,0.5),transparent_60%),#07050a]"><p className="hive-display hive-gold-text text-4xl font-extrabold">{who}</p></div>}
+              <div className="px-4 py-3">
+                <p className="text-[11px] tracking-[0.2em] uppercase text-[#e7c65f]">{t}</p>
+                <p className="hive-display text-white text-lg font-extrabold mt-0.5">{who}</p>
+              </div>
             </div>
           ))}
         </div>
-        <p className="text-white/60 text-sm mt-4">Also on the bill: {c.alsoOn.join(' · ')}</p>
+        <h3 className="hive-display text-white text-xl font-bold mt-8">Also on the bill</h3>
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3 mt-3">
+          {c.alsoOn.map((who) => (
+            <figure key={who} className="rounded-[20px] overflow-hidden border border-white/10">
+              <img src={`${LP}/${POSTERS[who]}.webp`} alt={`${who} — Till Dawn 2.0`} loading="lazy" className="w-full aspect-[4/5] object-cover object-top" />
+              <figcaption className="px-4 py-3 hive-display text-white text-lg font-extrabold">{who}</figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
 
       {/* The day */}
