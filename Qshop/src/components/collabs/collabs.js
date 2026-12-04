@@ -56,6 +56,8 @@ export const COLLABS = {
     gallery: [
       { src: `${TD}/poster.webp`, caption: 'TILL DAWN 2.0' },
       { src: `${TD}/x-atelier-alliance.webp`, caption: 'TILL DAWN 2.0 × Atelier Alliance' },
+      { src: `${TD}/lineup/set-times.webp`, caption: 'Set times' },
+      { src: `${TD}/lineup/schedule.webp`, caption: 'Event schedule' },
       { src: `${TD}/faces-of-till-dawn.webp`, caption: 'Faces of Till Dawn' },
       { src: `${TD}/faces-contestants.webp`, caption: 'Faces of Till Dawn — the models' },
     ],
