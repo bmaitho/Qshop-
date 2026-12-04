@@ -124,7 +124,9 @@ export default function BuzzEvents({ events }) {
         <div className="-mx-4 mt-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:px-0 md:grid md:grid-cols-3 md:overflow-visible lg:grid-cols-4">
           {[...upcomingCollabs(), ...pastCollabs()].map((c) => (
             <Link key={c.slug} to={`/collabs/${c.slug}`} className="group relative block aspect-[4/5] w-[68vw] shrink-0 snap-start overflow-hidden rounded-[22px] bg-black sm:w-[260px] md:w-auto">
-              <img src={c.hero.src} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              {c.hero
+                ? <img src={c.hero.src} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                : <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_30%_20%,rgba(231,198,95,0.35),transparent_60%),radial-gradient(80%_60%_at_80%_90%,rgba(195,18,31,0.5),transparent_60%),#07050a]" />}
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-4">
                 <p className="text-[11px] uppercase tracking-[0.25em] text-[#e7c65f]">{c.kicker}</p>

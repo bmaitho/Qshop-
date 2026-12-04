@@ -42,6 +42,30 @@ export const COLLABS = {
     homeSlide: { kicker: 'Sat 5 Dec · Skate City', title: 'Till Dawn 2.0', body: 'MCM × METANOIA × UniHive. Music, a runway model competition with cash prizes, and the city going till dawn.' },
   },
 
+  'red-bull-scramboo': {
+    slug: 'red-bull-scramboo',
+    name: 'RED BULL SCRAMBOO',
+    kicker: 'Red Bull',
+    kicker2: 'UniHive was there',
+    tagline: 'Home-made bikes, wild costumes and a downhill race through Uhuru Park.',
+    startsAt: '2026-11-28T11:00:00+03:00',
+    endsAt: '2026-11-28T20:00:00+03:00',
+    chips: ['Sat 28 Nov 2026', 'Uhuru Park, Nairobi'],
+    role: 'UniHive was invited by Red Bull and in the crowd for the third edition of Red Bull Scramboo.',
+    hero: null, // UniHive's own photos go here when they arrive
+    cta: { label: 'Red Bull Scramboo', href: 'https://www.redbull.com/ke-en/events/red-bull-scramboo' },
+    ctaNote: 'Teams of three build an unconventional bike around a theme, open with a skit in costume, then race it down an obstacle course. Judges score creativity, performance and costumes.',
+    facts: [
+      ['Winners', 'Flying Dutch (Enock Wekesa, Swaib Musa, David Knight)'],
+      ['2nd / 3rd', 'Bike Cheque · Podcast on Wheels'],
+      ['Fastest run', 'Sch-Corpion, 58.7 seconds'],
+      ['Judges', 'Mammito, Njugush, Julius Wololo and 10-time BMX champion Mattias Dandois'],
+      ['Prize', 'A trip to a Red Bull event in South Africa in 2027'],
+    ],
+    sources: [['Citizen Digital', 'https://citizen.digital/article/flying-dutch-crowned-red-bull-scramboo-2026-champions-n394756'], ['EA Business Times', 'https://www.eabusinesstimes.com/red-bull-scramboo-kenyan-creativity-hits-two-wheels-at-uhuru-park/']],
+    partners: [{ name: 'Red Bull Kenya', links: [['Red Bull Scramboo', 'https://www.redbull.com/ke-en/events/red-bull-scramboo']] }],
+  },
+
   'cultur-fm': {
     slug: 'cultur-fm',
     name: 'CULTUR FM NAIROBI',
