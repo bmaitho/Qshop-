@@ -121,12 +121,14 @@ export default function CollabPage() {
       {/* Gallery */}
       {c.gallery && !c.schedule && (
         <section className="px-4 sm:px-8 lg:px-12 pb-10">
-          <h2 className="hive-display text-white text-2xl sm:text-3xl font-bold">The artwork</h2>
+          <h2 className="hive-display text-white text-2xl sm:text-3xl font-bold">{c.gallery.some((g) => g.video) ? 'From the day' : 'The artwork'}</h2>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
             {c.gallery.map((g) => (
               <figure key={g.src}>
-                <img src={g.src} alt={g.caption} loading="lazy" className="w-full rounded-2xl" />
-                <figcaption className="text-white/45 text-xs mt-1.5">{g.caption}</figcaption>
+                {g.video
+                  ? <video src={g.video} poster={g.src} muted loop playsInline controls preload="none" className="w-full rounded-2xl bg-black" />
+                  : <img src={g.src} alt={g.caption || ''} loading="lazy" className="w-full rounded-2xl" />}
+                {g.caption && <figcaption className="text-white/45 text-xs mt-1.5">{g.caption}</figcaption>}
               </figure>
             ))}
           </div>

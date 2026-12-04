@@ -3,6 +3,7 @@
 // UniHive's role is as confirmed by the CEO. Media lives in public/collabs/.
 const TD = '/collabs/till-dawn';
 const CF = '/collabs/cultur-fm';
+const SR = '/collabs/red-bull-scramboo';
 
 export const COLLABS = {
   'till-dawn': {
@@ -52,7 +53,32 @@ export const COLLABS = {
     endsAt: '2026-11-28T20:00:00+03:00',
     chips: ['Sat 28 Nov 2026', 'Uhuru Park, Nairobi'],
     role: 'UniHive was invited by Red Bull and in the crowd for the third edition of Red Bull Scramboo.',
-    hero: null, // UniHive's own photos go here when they arrive
+    hero: { src: `${SR}/p-01.webp`, alt: 'UniHive at Red Bull Scramboo, Uhuru Park' },
+    gallery: [
+      { src: `${SR}/p-01.webp` },
+      { src: `${SR}/v-01.webp`, video: `${SR}/v-01.mp4` },
+      { src: `${SR}/p-02.webp` },
+      { src: `${SR}/p-03.webp` },
+      { src: `${SR}/v-03.webp`, video: `${SR}/v-03.mp4` },
+      { src: `${SR}/p-04.webp` },
+      { src: `${SR}/p-05.webp` },
+      { src: `${SR}/v-02.webp`, video: `${SR}/v-02.mp4` },
+      { src: `${SR}/p-06.webp` },
+      { src: `${SR}/p-07.webp` },
+      { src: `${SR}/v-04.webp`, video: `${SR}/v-04.mp4` },
+      { src: `${SR}/p-08.webp` },
+      { src: `${SR}/p-09.webp` },
+      { src: `${SR}/v-05.webp`, video: `${SR}/v-05.mp4` },
+      { src: `${SR}/p-10.webp` },
+      { src: `${SR}/p-11.webp` },
+      { src: `${SR}/v-06.webp`, video: `${SR}/v-06.mp4` },
+      { src: `${SR}/p-12.webp` },
+      { src: `${SR}/p-13.webp` },
+      { src: `${SR}/p-14.webp` },
+      { src: `${SR}/p-15.webp` },
+      { src: `${SR}/p-16.webp` },
+    ],
+    credit: 'Photos and video: UniHive media team.',
     cta: { label: 'Red Bull Scramboo', href: 'https://www.redbull.com/ke-en/events/red-bull-scramboo' },
     ctaNote: 'Teams of three build an unconventional bike around a theme, open with a skit in costume, then race it down an obstacle course. Judges score creativity, performance and costumes.',
     facts: [
