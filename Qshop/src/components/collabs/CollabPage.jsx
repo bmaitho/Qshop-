@@ -24,7 +24,13 @@ export default function CollabPage() {
       {/* Hero */}
       <section className="relative overflow-hidden lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:min-h-[72vh]">
         <div className="relative aspect-[4/5] lg:aspect-auto bg-black">
-          <img src={c.hero.src} alt={c.hero.alt} className="absolute inset-0 w-full h-full object-cover" />
+          {c.hero ? (
+            <img src={c.hero.src} alt={c.hero.alt} className="absolute inset-0 w-full h-full object-cover" />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center p-8 bg-[radial-gradient(90%_70%_at_30%_20%,rgba(231,198,95,0.35),transparent_60%),radial-gradient(80%_60%_at_80%_90%,rgba(195,18,31,0.5),transparent_60%),#07050a]">
+              <p className="hive-display hive-gold-text text-5xl sm:text-7xl font-extrabold leading-[0.95] text-center">{c.name}</p>
+            </div>
+          )}
           <HiveShare className="absolute top-4 right-4" path={`/collabs/${c.slug}`} title={`${c.name} — ${c.kicker2 || c.kicker}`} text={c.tagline} />
         </div>
         <div className="px-4 sm:px-8 lg:px-12 py-8 lg:py-16 flex flex-col justify-center bg-[radial-gradient(80%_60%_at_80%_20%,rgba(195,18,31,0.25),transparent_70%)]">
@@ -141,6 +147,7 @@ export default function CollabPage() {
           ))}
         </div>
         {c.credit && <p className="text-white/40 text-xs mt-5">{c.credit}</p>}
+        {c.sources && <p className="text-white/40 text-xs mt-2">Results: {c.sources.map(([n, u], i) => <span key={u}>{i > 0 && ' · '}<a href={u} target="_blank" rel="noreferrer" className="underline">{n}</a></span>)}</p>}
       </section>
     </HiveShell>
   );
