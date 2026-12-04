@@ -127,12 +127,10 @@ async function journey() {
   });
   await visit(ctx, 'THE HIVE · The Night', '/events/the-hive-no-going-home?tab=night', sees('Tonight at THE Sarakasi Dome'));
   await visit(ctx, 'THE HIVE · Specials', '/events/the-hive-no-going-home?tab=packs', sees(/UniHive Specials/));
-  await visit(ctx, 'Pre-party', '/events/the-hive-pre-party', async (p) => {
-    await p.getByText('Good vibes. New connections. Big energy.').first().waitFor({ timeout: FAIL_MS });
-    const rsvp = p.getByRole('button', { name: /RSVP/ }).first();
-    const full = p.getByText(/RSVPs are full|isn’t open/).first();
-    await Promise.race([rsvp.waitFor({ timeout: FAIL_MS }), full.waitFor({ timeout: FAIL_MS })]);
-  });
+  // Pre-party is over: its page is now a recap.
+  await visit(ctx, 'Pre-party recap', '/events/the-hive-pre-party', sees('Done deal.'));
+  await visit(ctx, 'Collab · Till Dawn 2.0', '/collabs/till-dawn', sees('TILL DAWN 2.0'));
+  await visit(ctx, 'Collab · CULTUR FM', '/collabs/cultur-fm', sees('CULTUR FM NAIROBI'));
   await visit(ctx, 'Photo Booth', '/hive/booth', sees('Real nights. Real people.'));
   await visit(ctx, 'Siwaka Podcast', '/hive/siwaka', sees('The Siwaka Podcast'));
   await visit(ctx, 'The Buzz', '/services', sees(/Events/));
