@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { season } from './season';
+import { getSeason } from './season';
 import './hive.css';
 
 // Corner web built from radial threads + sagging rings.
@@ -88,10 +88,48 @@ function Embers({ count = 18 }) {
   );
 }
 
-export default function HiveTheme({ children }) {
+// Palm frond silhouette for summer corners.
+function Palm({ className = '', flip = false }) {
+  const leaves = [-70, -45, -20, 5, 30, 55];
   return (
-    <div className={`hive-root ${season.grain ? 'hive-grain' : ''}`}>
+    <svg className={`hive-palm ${className}`} width="260" height="260" viewBox="0 0 260 260" style={{ transform: flip ? 'scaleX(-1)' : undefined }} aria-hidden="true">
+      <g transform="translate(20 20)">
+        {leaves.map((a, i) => (
+          <g key={a} transform={`rotate(${a + 45})`}>
+            <path d={`M0 0 Q ${110 + i * 6} -26 ${190 + (i % 2) * 20} 6 Q ${110 + i * 6} 6 0 0Z`} />
+            {Array.from({ length: 9 }, (_, k) => <path key={k} className="hive-palm-vein" d={`M${18 + k * 19} ${-4 - Math.sin(k / 3) * 6} l ${10} ${-16}`} />)}
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+function Confetti({ count = 26 }) {
+  const bits = useMemo(() => Array.from({ length: count }, (_, i) => ({
+    left: `${(i * 37) % 100}%`, delay: `${(i * 1.3) % 14}s`, duration: `${12 + ((i * 2.9) % 10)}s`,
+    drift: `${((i % 7) - 3) * 30}px`, color: ['#ffc44d', '#ff6b6b', '#2ed3c6', '#ff9bd2', '#7ee081'][i % 5], round: i % 3 === 0,
+  })), [count]);
+  return (
+    <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      {bits.map((b, i) => <span key={i} className="hive-confetti" style={{ left: b.left, animationDelay: b.delay, animationDuration: b.duration, '--drift': b.drift, background: b.color, borderRadius: b.round ? 9999 : 2 }} />)}
+    </div>
+  );
+}
+
+export default function HiveTheme({ children, theme }) {
+  const season = getSeason(theme);
+  return (
+    <div className={`hive-root ${season.grain ? 'hive-grain' : ''} ${season.className || ''}`}>
       <div className="hive-atmosphere" />
+      {season.sun && <div className="hive-sun" aria-hidden="true" />}
+      {season.confetti && <Confetti />}
+      {season.palms && (
+        <>
+          <Palm className="top-[96px] left-[-40px] hidden sm:block" />
+          <Palm flip className="top-[96px] right-[-40px] hidden md:block" />
+        </>
+      )}
       {season.embers && <Embers />}
       {season.webs && (
         <>
