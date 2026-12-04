@@ -8,6 +8,7 @@ const SR = '/collabs/red-bull-scramboo';
 export const COLLABS = {
   'till-dawn': {
     slug: 'till-dawn',
+    eventPath: '/events/till-dawn-2',
     name: 'TILL DAWN 2.0',
     kicker: 'MCM × METANOIA × UniHive',
     tagline: 'Music, energy, chaos — and the city going till dawn.',

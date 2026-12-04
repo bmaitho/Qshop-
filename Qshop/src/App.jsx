@@ -51,6 +51,7 @@ const BuzzAdmin = lazyPage(() => import('./components/admin/BuzzAdmin'));
 const BrandsAdmin = lazyPage(() => import('./components/admin/BrandsAdmin'));
 const SiwakaPage = lazyPage(() => import('./components/media/SiwakaPage'));
 const CollabPage = lazyPage(() => import('./components/collabs/CollabPage'));
+const TillDawnEvent = lazyPage(() => import('./components/collabs/TillDawnEvent'));
 const SubscriptionPage = lazyPage(() => import('./components/SubscriptionPage'));
 const SellerOrderDetail = lazyPage(() => import('./components/SellerOrderDetail'));
 const BuyerOrders = lazyPage(() => import('./components/BuyerOrders'));
@@ -81,6 +82,7 @@ const RouteFallback = () => (
 const EventRoute = ({ token }) => {
   const { slug } = useParams();
   if (slug === HIVE_SLUG) return <HiveEventPage />;
+  if (slug === 'till-dawn-2') return <TillDawnEvent />;
   if (isEuphoriaSlug(slug)) return <EuphoriaRecap />;
   const experience = getExperience(slug);
   if (experience) return <ExperiencePage x={experience} />;

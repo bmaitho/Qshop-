@@ -123,7 +123,7 @@ export default function BuzzEvents({ events }) {
         <p className="mt-1 text-sm text-[var(--muted)]">Nights we build with the people shaping the city.</p>
         <div className="-mx-4 mt-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:px-0 md:grid md:grid-cols-3 md:overflow-visible lg:grid-cols-4">
           {[...upcomingCollabs(), ...pastCollabs()].map((c) => (
-            <Link key={c.slug} to={`/collabs/${c.slug}`} className="group relative block aspect-[4/5] w-[68vw] shrink-0 snap-start overflow-hidden rounded-[22px] bg-black sm:w-[260px] md:w-auto">
+            <Link key={c.slug} to={c.eventPath || `/collabs/${c.slug}`} className="group relative block aspect-[4/5] w-[68vw] shrink-0 snap-start overflow-hidden rounded-[22px] bg-black sm:w-[260px] md:w-auto">
               {c.hero
                 ? <img src={c.hero.src} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 : <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_30%_20%,rgba(231,198,95,0.35),transparent_60%),radial-gradient(80%_60%_at_80%_90%,rgba(195,18,31,0.5),transparent_60%),#07050a]" />}

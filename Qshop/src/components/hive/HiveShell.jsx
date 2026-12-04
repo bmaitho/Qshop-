@@ -5,6 +5,7 @@ import MobileNavbar from '../MobileNavbar';
 import HiveTheme from './HiveTheme';
 import { HIVE_SLUG, HIVE_STARTS_AT, SOCIALS, TICKETS_PATH } from './hiveMedia';
 import { liveExperiences } from '../experience/experiences';
+import { upcomingCollabs } from '../collabs/collabs';
 
 export function useIsMobile(bp = 768) {
   const [m, setM] = useState(() => typeof window !== 'undefined' && window.innerWidth < bp);
@@ -33,6 +34,7 @@ export function useCountdown(target = HIVE_STARTS_AT) {
 }
 
 const LINKS = [
+  ...upcomingCollabs().filter((c) => c.eventPath).map((c) => ({ label: `${c.name.replace(/ 2\.0$/, '')} · ${c.chips[0].replace(/^\w+ /, '')}`, to: c.eventPath, match: (p) => p === c.eventPath, hot: true })),
   ...liveExperiences().map((x) => ({ label: x.navLabel || x.name, to: `/events/${x.slug}`, match: (p) => p === `/events/${x.slug}`, hot: true })),
   { label: 'Bar & Bites', to: `/events/${HIVE_SLUG}?tab=shop`, match: (p, q) => p === `/events/${HIVE_SLUG}` && (!q || q === 'shop') },
   { label: 'The Night', to: `/events/${HIVE_SLUG}?tab=night`, match: (p, q) => p === `/events/${HIVE_SLUG}` && q === 'night' },

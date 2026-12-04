@@ -78,6 +78,7 @@ function buildOgHtml({ title, description, image, url, type = 'website' }) {
 
 async function resolve(db, path, query) {
   const url = `${SITE_URL}/${path}${query.item ? `?item=${encodeURIComponent(query.item)}` : query.pack ? `?pack=${encodeURIComponent(query.pack)}` : ''}`;
+  if (path === 'events/till-dawn-2') return { url, title: 'TILL DAWN 2.0 — MCM × METANOIA × UniHive', description: 'Sat 5 Dec, 12PM till 3AM · Skate City, Parklands. Music, a runway model competition with cash prizes, and the city going till dawn. Tickets on Passly.', image: framed('/collabs/till-dawn/poster.webp', 'hive') };
 
   const product = path.match(/^product\/([a-f0-9-]+)$/i);
   if (product) {
