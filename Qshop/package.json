@@ -28,7 +28,6 @@
     "@radix-ui/react-tabs": "^1.1.2",
     "@radix-ui/react-toast": "^1.2.4",
     "@radix-ui/react-tooltip": "^1.1.6",
-    "@shadcn/ui": "^0.0.4",
     "@supabase/auth-ui-react": "^0.4.7",
     "@supabase/auth-ui-shared": "^0.1.8",
     "@supabase/supabase-js": "^2.47.8",
@@ -49,12 +48,11 @@
     "react-masonry-css": "^1.0.16",
     "react-router-dom": "^7.6.0",
     "react-toastify": "^11.0.2",
-    "sharp": "^0.33.5",
+    "sharp": "^0.35.6",
     "supabase": "^2.2.1",
     "tailwind-merge": "^2.5.5",
     "tailwindcss": "^3.4.15",
-    "tailwindcss-animate": "^1.0.7",
-    "xlsx": "^0.18.5"
+    "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.15.0",
@@ -71,8 +69,7 @@
   },
   "overrides": {
     "form-data": "^4.0.4",
-    "brace-expansion": "^2.0.2",
-    "minimatch": "^9.0.6",
+    "minimatch": "^11.0.10",
     "lodash": "^4.17.23",
     "qs": "^6.14.1",
     "tar": "^7.5.3",
