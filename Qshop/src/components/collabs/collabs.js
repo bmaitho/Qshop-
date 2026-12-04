@@ -56,6 +56,7 @@ export const COLLABS = {
       { src: `${TD}/poster.webp`, caption: 'TILL DAWN 2.0' },
       { src: `${TD}/x-atelier-alliance.webp`, caption: 'TILL DAWN 2.0 × Atelier Alliance' },
       { src: `${TD}/faces-of-till-dawn.webp`, caption: 'Faces of Till Dawn' },
+      { src: `${TD}/faces-contestants.webp`, caption: 'Faces of Till Dawn — the models' },
     ],
     partners: [
       { name: 'MCM', links: [['Instagram', 'https://www.instagram.com/mcmlive.26/'], ['TikTok', 'https://www.tiktok.com/@mcm.26']] },
