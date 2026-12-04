@@ -12,7 +12,7 @@ import ExperiencePromo from '../experience/ExperiencePromo';
 import useHiveCart, { cartTotal } from './useHiveCart';
 import CartDrawer from './HiveCart';
 import {
-  HIVE_SLUG, POSTERS, VIDEOS, FACEPAINT, LINEUP, PERKS, PARTNERS, BRANDS, TICKETS_PATH, brandOf, isWebbedCan, isComingSoon, packagePoster,
+  HIVE_SLUG, POSTERS, VIDEOS, FACEPAINT, LINEUP, PERKS, PARTNERS, BRANDS, TICKETS_PATH, brandOf, isWebbedCan, isComingSoon, packagePoster, HIDDEN_PRODUCTS,
 } from './hiveMedia';
 import { img } from '../../utils/ImageUtils';
 import { WaveStrip } from './WaveTwo';
@@ -421,7 +421,7 @@ export default function HiveEventPage() {
         supabase.auth.getUser(),
       ]);
       setPackages(pk || []);
-      setProducts(pr || []);
+      setProducts((pr || []).filter((p) => !HIDDEN_PRODUCTS.includes(p.name)));
       setUser(u || null);
       if (u) {
         loadBalance(ev.id, u.id);

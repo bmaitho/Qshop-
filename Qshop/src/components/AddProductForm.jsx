@@ -84,6 +84,10 @@ const AddProductForm = ({ onSuccess }) => {
   const [shopLocations, setShopLocations] = useState([]);
   const [selectedLocations, setSelectedLocations] = useState([]);
   const [loadingLocations, setLoadingLocations] = useState(true);
+  // Sellers without shop locations yet can still list with a pickup area.
+  const [pickupArea, setPickupArea] = useState('');
+  // Trust check before listing: a seller needs a name and phone on their profile.
+  const [profileReady, setProfileReady] = useState(null);
   
   const fileInputRef = useRef(null);
   const cameraInputRef = useRef(null);
@@ -144,6 +148,11 @@ const AddProductForm = ({ onSuccess }) => {
       if (error) throw error;
       
       setShopLocations(data || []);
+
+      const { data: prof } = await supabase.from('profiles')
+        .select('full_name, phone, campus_location').eq('id', user.id).maybeSingle();
+      setProfileReady(Boolean(prof?.full_name?.trim() && prof?.phone?.trim()));
+      if (prof?.campus_location) setPickupArea((a) => a || prof.campus_location);
       
       // Auto-select primary location or first location as default
       if (data && data.length > 0) {
@@ -357,8 +366,16 @@ const AddProductForm = ({ onSuccess }) => {
 
   const onSubmit = async (data) => {
     try {
-      // Validate locations selected
-      if (selectedLocations.length === 0) {
+      if (profileReady === false) {
+        toast.error('Add your full name and phone number in your profile before listing.');
+        return;
+      }
+      const noShopYet = shopLocations.length === 0;
+      if (noShopYet && !pickupArea.trim()) {
+        toast.error('Add a pickup area so buyers know where to collect it');
+        return;
+      }
+      if (!noShopYet && selectedLocations.length === 0) {
         toast.error('Please select at least one location for this product');
         return;
       }
@@ -391,7 +408,7 @@ const AddProductForm = ({ onSuccess }) => {
         image_url: uploadedImages.length > 0 ? uploadedImages[0].url : null,
         seller_id: user.id,
         status: 'active',
-        location: profile?.campus_location || 'Unknown' // Keep for backward compatibility
+        location: noShopYet ? pickupArea.trim() : (profile?.campus_location || 'Unknown')
       };
 
       const { data: product, error } = await supabase
@@ -426,7 +443,7 @@ const AddProductForm = ({ onSuccess }) => {
         shop_location_id: locationId
       }));
 
-      const { error: locationsError } = await supabase
+      const { error: locationsError } = noShopYet ? { error: null } : await supabase
         .from('product_shop_locations')
         .insert(locationRecords);
 
@@ -435,7 +452,9 @@ const AddProductForm = ({ onSuccess }) => {
         toast.error('Product created but failed to save locations');
       }
 
-      toast.success('Product added successfully');
+      toast.success(noShopYet
+        ? 'Listed on The Goods! Now customise your shop — banner, details and locations — to get featured and grow orders.'
+        : 'Product added successfully', { autoClose: noShopYet ? 8000 : 3000 });
       reset();
       setImageFiles([]);
       setPreviewUrls([]);
@@ -464,6 +483,11 @@ const AddProductForm = ({ onSuccess }) => {
 
       <div className="w-full max-w-4xl mx-auto px-4 py-0 md:py-6 md:px-6 overflow-y-auto pb-48 md:pb-8" style={{ maxHeight: 'calc(100vh - 140px)' }}>
         <div className="space-y-4">
+          {profileReady === false && (
+            <div className="p-3 rounded-lg border border-amber-300 bg-amber-50 dark:bg-amber-900/20 text-sm text-amber-900 dark:text-amber-100">
+              To keep buyers safe, add your <strong>full name and phone number</strong> in your <a href="/profile" className="underline font-semibold">profile</a> before listing.
+            </div>
+          )}
           {/* Product Name */}
           <div className="space-y-2">
             <Label htmlFor="name" className="text-sm font-medium">Product Name</Label>
@@ -582,9 +606,15 @@ const AddProductForm = ({ onSuccess }) => {
                 Loading locations...
               </div>
             ) : shopLocations.length === 0 ? (
-              <div className="p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border border-yellow-200 dark:border-yellow-800">
-                <p className="text-sm text-yellow-800 dark:text-yellow-200">
-                  You need to set up shop locations first. Go to "Customize Shop" to add locations.
+              <div className="space-y-2">
+                <Input
+                  value={pickupArea}
+                  onChange={(e) => setPickupArea(e.target.value)}
+                  placeholder="Pickup area, e.g. Westlands or your campus"
+                  maxLength={80}
+                />
+                <p className="text-xs text-gray-600 dark:text-gray-400">
+                  You can list now. Add shop locations later in “Customize Shop” to offer more pickup points.
                 </p>
               </div>
             ) : (
