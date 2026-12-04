@@ -1,5 +1,22 @@
 // Curated event photography (Google Drive: UNIHIVE + THE HIVE EVENT: EUPHORIA), ordered to alternate events.
 export const BOOTH_PHOTOS = [
+// Red Bull Scramboo, Uhuru Park, 28 Nov 2026 (UniHive media team).
+{"src": "/collabs/red-bull-scramboo/p-01.webp", "w": 1200, "h": 1600, "event": "scramboo"},
+{"src": "/collabs/red-bull-scramboo/p-02.webp", "w": 1200, "h": 1600, "event": "scramboo"},
+{"src": "/collabs/red-bull-scramboo/p-03.webp", "w": 1200, "h": 1600, "event": "scramboo"},
+{"src": "/collabs/red-bull-scramboo/p-04.webp", "w": 1200, "h": 1600, "event": "scramboo"},
+{"src": "/collabs/red-bull-scramboo/p-05.webp", "w": 1200, "h": 1600, "event": "scramboo"},
+{"src": "/collabs/red-bull-scramboo/p-06.webp", "w": 899, "h": 1600, "event": "scramboo"},
+{"src": "/collabs/red-bull-scramboo/p-07.webp", "w": 899, "h": 1600, "event": "scramboo"},
+{"src": "/collabs/red-bull-scramboo/p-08.webp", "w": 899, "h": 1600, "event": "scramboo"},
+{"src": "/collabs/red-bull-scramboo/p-09.webp", "w": 899, "h": 1600, "event": "scramboo"},
+{"src": "/collabs/red-bull-scramboo/p-10.webp", "w": 899, "h": 1600, "event": "scramboo"},
+{"src": "/collabs/red-bull-scramboo/p-11.webp", "w": 899, "h": 1600, "event": "scramboo"},
+{"src": "/collabs/red-bull-scramboo/p-12.webp", "w": 899, "h": 1600, "event": "scramboo"},
+{"src": "/collabs/red-bull-scramboo/p-13.webp", "w": 1200, "h": 1600, "event": "scramboo"},
+{"src": "/collabs/red-bull-scramboo/p-14.webp", "w": 1400, "h": 1050, "event": "scramboo"},
+{"src": "/collabs/red-bull-scramboo/p-15.webp", "w": 1200, "h": 1600, "event": "scramboo"},
+{"src": "/collabs/red-bull-scramboo/p-16.webp", "w": 1200, "h": 1600, "event": "scramboo"},
 // THE HIVE: NO GOING HOME, 30 Oct 2026 (media team).
 {"src": "/hive/night/n-01.webp", "w": 1600, "h": 900, "event": "night"},
 {"src": "/hive/night/n-03.webp", "w": 1600, "h": 900, "event": "night"},

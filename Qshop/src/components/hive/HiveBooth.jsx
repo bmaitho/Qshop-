@@ -12,6 +12,7 @@ import { VIDEOS, DRIVE_FOLDERS } from './hiveMedia';
 
 const FILTERS = [
   { key: 'all', label: 'Everything' },
+  { key: 'scramboo', label: 'Red Bull Scramboo' },
   { key: 'night', label: 'No Going Home · The Night' },
   { key: 'pre-party', label: 'Pre-Party' },
   { key: 'no-going-home', label: 'No Going Home · BTS' },
@@ -19,6 +20,12 @@ const FILTERS = [
 ];
 
 const REELS = [
+  { key: 'scramboo-v-01', kind: 'video', event: 'scramboo', src: '/collabs/red-bull-scramboo/v-01.mp4', poster: '/collabs/red-bull-scramboo/v-01.webp', w: 540, h: 968 },
+  { key: 'scramboo-v-02', kind: 'video', event: 'scramboo', src: '/collabs/red-bull-scramboo/v-02.mp4', poster: '/collabs/red-bull-scramboo/v-02.webp', w: 540, h: 968 },
+  { key: 'scramboo-v-03', kind: 'video', event: 'scramboo', src: '/collabs/red-bull-scramboo/v-03.mp4', poster: '/collabs/red-bull-scramboo/v-03.webp', w: 960, h: 536 },
+  { key: 'scramboo-v-04', kind: 'video', event: 'scramboo', src: '/collabs/red-bull-scramboo/v-04.mp4', poster: '/collabs/red-bull-scramboo/v-04.webp', w: 960, h: 536 },
+  { key: 'scramboo-v-05', kind: 'video', event: 'scramboo', src: '/collabs/red-bull-scramboo/v-05.mp4', poster: '/collabs/red-bull-scramboo/v-05.webp', w: 540, h: 968 },
+  { key: 'scramboo-v-06', kind: 'video', event: 'scramboo', src: '/collabs/red-bull-scramboo/v-06.mp4', poster: '/collabs/red-bull-scramboo/v-06.webp', w: 540, h: 968 },
   { key: 'night-v-04', kind: 'video', event: 'night', src: '/hive/night/v-04.mp4', poster: '/hive/night/v-04.webp', w: 540, h: 960 },
   { key: 'night-v-05', kind: 'video', event: 'night', src: '/hive/night/v-05.mp4', poster: '/hive/night/v-05.webp', w: 540, h: 960 },
   { key: 'night-v-06', kind: 'video', event: 'night', src: '/hive/night/v-06.mp4', poster: '/hive/night/v-06.webp', w: 540, h: 960 },
