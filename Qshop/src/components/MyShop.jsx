@@ -613,6 +613,13 @@ const MyShop = () => {
         {/* ToS Banner - notification for first-time sellers */}
         <TosBanner onViewToS={() => setTosModalOpen(true)} />
         
+        {/* Nudge sellers who listed before finishing their shop */}
+        {!shopData?.banner_url && (
+          <div className="mb-6 rounded-lg border border-amber-300 bg-amber-50 dark:bg-amber-900/20 p-4 text-sm text-amber-900 dark:text-amber-100">
+            <strong>Finish your shop to get featured.</strong> Add a banner, shop details and pickup locations in “Customize Shop” so buyers trust you and your shop can be featured on Home.
+          </div>
+        )}
+
         {/* Shop Banner - only render if exists */}
         {shopData?.banner_url && (
           <div className="w-full h-32 md:h-48 lg:h-64 rounded-lg overflow-hidden mb-6">

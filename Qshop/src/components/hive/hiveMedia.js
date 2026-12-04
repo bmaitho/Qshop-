@@ -155,7 +155,9 @@ export const brandOf = (product) => BRANDS.find((b) => b.match.test(product?.nam
 
 // Drinks that get the seasonal spider-web wrap (MAIN INSPO direction).
 // Listed but not on sale yet (shown as "Coming soon").
-export const COMING_SOON = ['After Dark Tee'];
+// Hidden from the shop until there's a product photo.
+export const HIDDEN_PRODUCTS = ['After Dark Tee'];
+export const COMING_SOON = [];
 export const isComingSoon = (product) => COMING_SOON.includes(product?.name);
 
 export const isWebbedCan = (product) => /red bull|guarana/i.test(product?.name || '');
