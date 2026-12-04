@@ -14,12 +14,15 @@ import './hive.css';
 // live shop banners / product photos passed in by the page.
 const PARTNER_SHOTS = ['/hive/products/smirnoff-vodka-webs.webp', '/hive/products/redbull-webs.webp', '/hive/products/shawarma.png', '/hive/products/smirnoff-ice-black.png', '/hive/products/hive-cup-fang.webp', '/hive/products/smirnoff-ice-pineapple.png'];
 
+const HIVE_ENDS = new Date('2026-10-31T04:00:00+03:00').getTime();
+
 export const buildHomeSlides = ({ banners = [], products = [] } = {}) => {
   const shopMosaic = banners.length >= 3 ? banners : products;
   const productMosaic = products.length >= 3 ? products : banners;
   return [
-    { kicker: promoActive() ? `This Friday · ${PROMO.regularOff}% off Regular · ${PROMO.vipOff}% off VIP` : 'UniHive presents · Fri 30 Oct · 6PM–4AM', title: 'No Going Home.', body: promoActive() ? 'THE HIVE · Fri 30 Oct · 6PM–4AM · Sarakasi Dome. Costumes, Smirnoff, DJs till sunrise — discounted tickets on UniHive.' : 'THE HIVE at Sarakasi Dome — drinks, bites and partner experiences on UniHive. Tickets on UniHive.', media: { type: 'video', ...VIDEOS.btsReel }, cta: { label: 'Enter the Hive', to: `/events/${HIVE_SLUG}` } },
+    ...(Date.now() < HIVE_ENDS ? [{ kicker: promoActive() ? `This Friday · ${PROMO.regularOff}% off Regular · ${PROMO.vipOff}% off VIP` : 'UniHive presents · Fri 30 Oct · 6PM–4AM', title: 'No Going Home.', body: promoActive() ? 'THE HIVE · Fri 30 Oct · 6PM–4AM · Sarakasi Dome. Costumes, Smirnoff, DJs till sunrise — discounted tickets on UniHive.' : 'THE HIVE at Sarakasi Dome — drinks, bites and partner experiences on UniHive. Tickets on UniHive.', media: { type: 'video', ...VIDEOS.btsReel }, cta: { label: 'Enter the Hive', to: `/events/${HIVE_SLUG}` } }] : []),
     ...upcomingCollabs().filter((c) => c.homeSlide).map((c) => ({ ...c.homeSlide, media: { type: 'image', src: c.hero.src }, cta: { label: 'See the event', to: c.eventPath || `/collabs/${c.slug}` } })),
+    { kicker: 'KE Decembaa ☀️🌴', title: 'Decembaa is here.', body: 'Sun out, city lit. Find what’s on this season in The Buzz, and shop the Hive.', media: { type: 'video', ...VIDEOS.crewCheer1 }, cta: { label: 'See The Buzz', to: '/services' } },
     ...liveExperiences().filter((x) => x.homeSlide).map((x) => ({ ...x.homeSlide, media: (x.media.backdrop || x.media.wide)?.video ? { type: 'video', src: (x.media.backdrop || x.media.wide).video, poster: (x.media.backdrop || x.media.wide).src } : { type: 'image', src: (x.media.backdrop || x.media.wide || x.media.poster).src }, cta: { label: 'RSVP free', to: `/events/${x.slug}` } })),
     { kicker: 'Storefronts', title: 'Shops worth following.', body: 'Real businesses, built by people in the Hive. Discover them, back them, buy from them.', media: shopMosaic.length >= 3 ? { type: 'mosaic', srcs: shopMosaic } : { type: 'image', src: PARTNER_SHOTS[3] }, cta: { label: 'Start shopping', to: '/studentmarketplace' } },
     { kicker: 'No scams. No stress.', title: 'Shop with confidence.', body: 'Pay with M-Pesa on UniHive. Sellers are paid once you confirm delivery.', media: productMosaic.length >= 3 ? { type: 'mosaic', srcs: productMosaic.slice().reverse() } : { type: 'image', src: PARTNER_SHOTS[5] } },
@@ -39,7 +42,7 @@ export const UNIHIVE_TIPS = [
   'Follow the shops you love — new drops land in your feed first.',
   'Open your shop in minutes from “My shop”. We grow better together.',
   'Respect the Hive: no harassment, no scams, no exceptions.',
-  'THE HIVE: No Going Home — Fri 30 Oct, 6PM–4AM, Sarakasi Dome.',
+  'KE Decembaa: see what’s on this season in The Buzz.',
 ];
 
 // Slides stay at least AUTO_MS; video slides stay until the clip has played
