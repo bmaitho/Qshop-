@@ -20,6 +20,7 @@ const FILTERS = [
 ];
 
 const REELS = [
+  { key: 'scramboo-recap', kind: 'video', event: 'scramboo', src: '/collabs/red-bull-scramboo/recap.mp4', poster: '/collabs/red-bull-scramboo/recap.webp', w: 540, h: 960 },
   { key: 'scramboo-v-01', kind: 'video', event: 'scramboo', src: '/collabs/red-bull-scramboo/v-01.mp4', poster: '/collabs/red-bull-scramboo/v-01.webp', w: 540, h: 968 },
   { key: 'scramboo-v-02', kind: 'video', event: 'scramboo', src: '/collabs/red-bull-scramboo/v-02.mp4', poster: '/collabs/red-bull-scramboo/v-02.webp', w: 540, h: 968 },
   { key: 'scramboo-v-03', kind: 'video', event: 'scramboo', src: '/collabs/red-bull-scramboo/v-03.mp4', poster: '/collabs/red-bull-scramboo/v-03.webp', w: 960, h: 536 },
