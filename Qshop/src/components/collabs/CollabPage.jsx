@@ -161,7 +161,7 @@ export default function CollabPage() {
       )}
 
       {/* Gallery */}
-      {c.gallery && !c.schedule && (
+      {c.gallery && (!c.schedule || c.gallery.some((g) => g.video)) && (
         <section className="px-4 sm:px-8 lg:px-12 pb-10">
           <h2 className="hive-display text-white text-2xl sm:text-3xl font-bold">{c.gallery.some((g) => g.video) ? 'From the day' : 'The artwork'}</h2>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 mt-5">

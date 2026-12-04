@@ -9,6 +9,7 @@ import FeaturedShops from './FeaturedShops';
 import GoodsServicesToggle from './GoodsServicesToggle';
 import UniHiveBillboard, { buildHomeSlides } from './hive/UniHiveBillboard';
 import OfficialPartners from './hive/OfficialPartners';
+import { DecembaaLayer } from './hive/HiveTheme';
 import { supabase } from './SupabaseClient';
 
 // Import local images for categories
@@ -68,15 +69,17 @@ const Home = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background decembaa-page relative isolate">
+      <DecembaaLayer />
       <Navbar />
+      <div className="relative z-10">
       
       {/* Hero — UniHive billboard (real event media + rotating tips) */}
       <UniHiveBillboard slides={slides}>
         <div className="flex flex-col sm:flex-row sm:items-center gap-3">
           <Button
             size="lg"
-            className="bg-[#e7c65f] text-[#113b1e] hover:bg-[#e7c65f]/90 w-full sm:w-auto"
+            className="decembaa-btn w-full sm:w-auto"
             onClick={() => navigate('/studentmarketplace')}
           >
             Start Shopping
@@ -100,7 +103,8 @@ const Home = () => {
       {/* Featured Shops Section */}
       <div className="max-w-[1500px] mx-auto px-3 sm:px-6 lg:px-10 py-16 border-b border-gray-200 dark:border-gray-800">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-serif font-bold mb-4 text-[#113b1e] dark:text-white">
+          <p className="decembaa-script text-2xl text-[#ff7a45] -rotate-2 mb-1">KE Decembaa ☀️🌴</p>
+          <h2 className="text-3xl font-serif font-bold mb-4 decembaa-title">
             Featured Shops
           </h2>
           <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
@@ -113,7 +117,7 @@ const Home = () => {
         <div className="text-center mt-10">
           <Button 
             onClick={() => navigate('/studentmarketplace')}
-            className="bg-[#113b1e] text-white hover:bg-[#113b1e]/90 px-8"
+            className="decembaa-btn px-8"
           >
             Explore All Shops
             <Store className="ml-2 h-5 w-5" />
@@ -126,7 +130,7 @@ const Home = () => {
       {/* Categories Section - UPDATED: Removed green hue */}
       <div className="max-w-7xl mx-auto px-4 py-16">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-serif font-bold mb-4 text-[#113b1e] dark:text-white">
+          <h2 className="text-3xl font-serif font-bold mb-4 decembaa-title">
             Browse Categories
           </h2>
           <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
@@ -171,6 +175,7 @@ const Home = () => {
         </div>
       </div>
 
+      </div>
     </div>
   );
 };

@@ -142,6 +142,17 @@ export const COLLABS = {
       { title: '055 — CULTUR FM Nairobi live mix by Kaneda', href: 'https://www.youtube.com/watch?v=hYd8O2GV1tI', img: `${CF}/kaneda-mix.webp` },
     ],
     gallery: [
+      { src: `${CF}/night/v-01.webp`, video: `${CF}/night/v-01.mp4` },
+      { src: `${CF}/night/p-01.webp` },
+      { src: `${CF}/night/v-02.webp`, video: `${CF}/night/v-02.mp4` },
+      { src: `${CF}/night/v-03.webp`, video: `${CF}/night/v-03.mp4` },
+      { src: `${CF}/night/p-02.webp` },
+      { src: `${CF}/night/v-04.webp`, video: `${CF}/night/v-04.mp4` },
+      { src: `${CF}/night/v-05.webp`, video: `${CF}/night/v-05.mp4` },
+      { src: `${CF}/night/p-03.webp` },
+      { src: `${CF}/night/v-06.webp`, video: `${CF}/night/v-06.mp4` },
+      { src: `${CF}/night/v-07.webp`, video: `${CF}/night/v-07.mp4` },
+      { src: `${CF}/night/v-08.webp`, video: `${CF}/night/v-08.mp4` },
       { src: `${CF}/main-night-6nov.webp`, caption: 'Main night, 6 Nov' },
       { src: `${CF}/nsk-3nov.webp`, caption: 'Nairobi Street Kitchen, 3 Nov' },
       { src: `${CF}/open-deck-3nov.webp`, caption: 'Open Deck, 3 Nov' },
@@ -150,7 +161,7 @@ export const COLLABS = {
     partners: [
       { name: 'CULTUR FM', links: [['Website', 'https://cultur.fm'], ['Instagram', 'https://www.instagram.com/cultur.fm/'], ['TikTok', 'https://www.tiktok.com/@cultur.fm'], ['YouTube', 'https://www.youtube.com/@CULTURFM']] },
     ],
-    credit: 'Artwork and video: CULTUR FM (@cultur.fm).',
+    credit: 'Artwork and YouTube videos: CULTUR FM (@cultur.fm). Night footage: UniHive media team.',
   },
 };
 

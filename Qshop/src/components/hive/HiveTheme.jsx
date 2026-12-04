@@ -144,4 +144,16 @@ export default function HiveTheme({ children, theme }) {
   );
 }
 
+// Summer layer for non-Hive pages (e.g. Home): sun glow, palms, confetti.
+export function DecembaaLayer() {
+  return (
+    <div className="hive-decembaa-layer" aria-hidden="true">
+      <div className="hive-sun" />
+      <Confetti count={18} />
+      <Palm className="top-[64px] left-[-60px] hidden md:block" />
+      <Palm flip className="top-[64px] right-[-60px] hidden lg:block" />
+    </div>
+  );
+}
+
 export { CornerWeb };
