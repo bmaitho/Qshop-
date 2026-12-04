@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Bricolage+Grotesque:wght@600;800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap');
 
 .hive-root, .hive-portal {
@@ -168,3 +169,57 @@
 
 /* Keep faces in frame when a video is cropped to fill its box. */
 video { object-position: 50% 26%; }
+
+/* ── KE Decembaa: summer holiday. Sunset, ocean, palms, confetti. ── */
+.hive-decembaa {
+  --hive-ink: #06141f;
+  --hive-ink-2: #0b2230;
+  --hive-blood: #ff5e62;
+  --hive-blood-2: #ff8a5c;
+  --hive-ember: #2ed3c6;
+  --hive-gold: #ffc44d;
+  --hive-gold-2: #ffe08a;
+  --hive-bone: #fff6ea;
+}
+.hive-decembaa .hive-atmosphere {
+  background:
+    radial-gradient(70% 50% at 50% -5%, rgba(255, 138, 92, 0.38), transparent 70%),
+    radial-gradient(50% 40% at 100% 20%, rgba(255, 94, 98, 0.22), transparent 70%),
+    radial-gradient(60% 45% at 0% 100%, rgba(46, 211, 198, 0.22), transparent 70%),
+    radial-gradient(50% 40% at 100% 100%, rgba(30, 120, 200, 0.22), transparent 70%),
+    var(--hive-ink);
+}
+.hive-decembaa .hive-display { font-family: 'Bricolage Grotesque', 'Syne', sans-serif; letter-spacing: 0.01em; }
+.hive-decembaa .hive-accent { font-family: 'Pacifico', cursive; font-style: normal; }
+.hive-decembaa .hive-gold-text {
+  background: linear-gradient(100deg, #ffe08a 0%, #ffc44d 30%, #ff8a5c 62%, #ff5e9a 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 18px rgba(255, 160, 80, 0.3));
+}
+.hive-decembaa .hive-btn-gold {
+  background: linear-gradient(100deg, #ffd166, #ff9f5a);
+  color: #1d0d02;
+  box-shadow: 0 10px 30px -10px rgba(255, 160, 80, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.hive-decembaa .hive-card:hover { box-shadow: 0 18px 50px -18px rgba(46, 211, 198, 0.5); }
+.hive-sun {
+  position: fixed; z-index: -1; pointer-events: none;
+  width: 520px; height: 520px; right: -160px; top: -200px; border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 214, 102, 0.35), rgba(255, 138, 92, 0.12) 45%, transparent 70%);
+  animation: hive-sun 8s ease-in-out infinite;
+}
+@keyframes hive-sun { 50% { transform: scale(1.08); opacity: 0.8; } }
+.hive-palm { position: absolute; z-index: 40; pointer-events: none; opacity: 0.22; animation: hive-sway 7s ease-in-out infinite; transform-origin: 0 0; }
+.hive-palm path { fill: #0f5a4a; }
+.hive-palm .hive-palm-vein { fill: none; stroke: #06141f; stroke-width: 2; }
+@keyframes hive-sway { 50% { rotate: 2.5deg; } }
+.hive-confetti {
+  position: absolute; bottom: -12px; width: 6px; height: 9px; opacity: 0;
+  animation: hive-float linear infinite;
+}
+@keyframes hive-float {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.85; }
+  100% { transform: translate3d(var(--drift, 20px), -110vh, 0) rotate(540deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .hive-confetti, .hive-palm, .hive-sun { animation: none !important; } .hive-confetti { display: none; } }

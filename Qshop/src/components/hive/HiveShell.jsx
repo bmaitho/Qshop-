@@ -104,12 +104,12 @@ function HiveFooter() {
   );
 }
 
-export default function HiveShell({ children, hideSubnav = false }) {
+export default function HiveShell({ children, hideSubnav = false, theme }) {
   const isMobile = useIsMobile();
   return (
     <>
       <div className="dark">{isMobile ? <MobileNavbar /> : <Navbar />}</div>
-      <HiveTheme>
+      <HiveTheme theme={theme}>
         <div className="md:pt-16 pb-28 md:pb-0">
           {!hideSubnav && <HiveNav />}
           {children}
