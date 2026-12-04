@@ -223,3 +223,20 @@ video { object-position: 50% 26%; }
   100% { transform: translate3d(var(--drift, 20px), -110vh, 0) rotate(540deg); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .hive-confetti, .hive-palm, .hive-sun { animation: none !important; } .hive-confetti { display: none; } }
+
+/* Decembaa layer on regular pages (works in light and dark). */
+.hive-decembaa-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.hive-decembaa-layer .hive-sun { position: absolute; z-index: 0; }
+.hive-decembaa-layer .hive-palm { position: absolute; opacity: 0.14; }
+.decembaa-page {
+  background:
+    radial-gradient(60% 40% at 50% 0%, rgba(255, 138, 92, 0.16), transparent 70%),
+    radial-gradient(45% 35% at 0% 100%, rgba(46, 211, 198, 0.12), transparent 70%),
+    radial-gradient(45% 35% at 100% 70%, rgba(255, 94, 154, 0.10), transparent 70%);
+}
+.decembaa-title {
+  background: linear-gradient(100deg, #ff9f1c 0%, #ff5e62 50%, #ff5e9a 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.decembaa-btn { background: linear-gradient(100deg, #ffd166, #ff9f5a) !important; color: #1d0d02 !important; border: 0 !important; }
+.decembaa-script { font-family: 'Pacifico', cursive; }
