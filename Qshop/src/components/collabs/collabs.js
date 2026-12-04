@@ -30,6 +30,28 @@ export const COLLABS = {
       body: 'A runway model competition with cash prizes: KSh 50,000 for first, 25,000 for second and 10,000 for third.',
       img: `${TD}/faces-of-till-dawn.webp`,
     },
+    // From MCM's own event-schedule and set-times posters.
+    timetable: [
+      ['12:00 PM', 'Gates open'],
+      ['1:30 – 2:30 PM', 'Vendor pop-up'],
+      ['2:30 – 5:30 PM', 'Modelling'],
+      ['3:40 – 3:50 PM', 'Model program'],
+      ['6:00 PM – 3:00 AM', 'After party'],
+    ],
+    lineup: [
+      ['6 – 7 PM', 'Jaynacy'],
+      ['7 – 7:30 PM', 'DJ Syd'],
+      ['7:30 – 8 PM', 'Kash'],
+      ['8 – 9 PM', 'Calvin the Curator'],
+      ['9 – 10 PM', 'Cagirae'],
+      ['10 – 11 PM', 'DJ Godi'],
+      ['11 PM – 12 AM', 'Mr. Tee'],
+      ['12 – 1 AM', 'Kahush'],
+      ['1 – 2 AM', 'Zanela'],
+      ['2 – 3 AM', 'Mumelo'],
+    ],
+    alsoOn: ['MC Nate', 'Piccasso & Fringe'],
+    openers: ['Marie', 'Joyce', 'Alma', 'Nina', 'Precious', 'AJ', 'Keshari', 'Arriana', 'Kiptum', 'Chadya', 'Kigen', 'Iman', 'Zahra'],
     gallery: [
       { src: `${TD}/poster.webp`, caption: 'TILL DAWN 2.0' },
       { src: `${TD}/x-atelier-alliance.webp`, caption: 'TILL DAWN 2.0 × Atelier Alliance' },

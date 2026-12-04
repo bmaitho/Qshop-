@@ -85,6 +85,45 @@ export default function CollabPage() {
         </section>
       )}
 
+      {/* Line-up and day timetable */}
+      {(c.lineup || c.timetable) && (
+        <section className="px-4 sm:px-8 lg:px-12 pb-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {c.lineup && (
+            <div>
+              <h2 className="hive-display text-white text-2xl sm:text-3xl font-bold">Set times</h2>
+              <ol className="mt-4 divide-y divide-white/10 rounded-[22px] border border-white/10 bg-white/[0.03]">
+                {c.lineup.map(([t, who]) => (
+                  <li key={who} className="grid grid-cols-[120px_1fr] gap-3 px-5 py-3">
+                    <span className="text-[11px] tracking-[0.2em] uppercase text-[#e7c65f] pt-1">{t}</span>
+                    <span className="text-white font-bold">{who}</span>
+                  </li>
+                ))}
+              </ol>
+              {c.alsoOn && <p className="text-white/60 text-sm mt-3">Also on the bill: {c.alsoOn.join(' · ')}</p>}
+            </div>
+          )}
+          {c.timetable && (
+            <div>
+              <h2 className="hive-display text-white text-2xl sm:text-3xl font-bold">The day</h2>
+              <ol className="mt-4 divide-y divide-white/10 rounded-[22px] border border-white/10 bg-white/[0.03]">
+                {c.timetable.map(([t, what]) => (
+                  <li key={what} className="grid grid-cols-[140px_1fr] gap-3 px-5 py-3">
+                    <span className="text-[11px] tracking-[0.2em] uppercase text-[#e7c65f] pt-1">{t}</span>
+                    <span className="text-white/85">{what}</span>
+                  </li>
+                ))}
+              </ol>
+              {c.openers && (
+                <div className="mt-5">
+                  <p className="text-[11px] tracking-[0.35em] text-[#ff7a1a] font-semibold uppercase">Faces of Till Dawn · runway openers</p>
+                  <div className="flex flex-wrap gap-2 mt-3">{c.openers.map((n) => <Chip key={n}>{n}</Chip>)}</div>
+                </div>
+              )}
+            </div>
+          )}
+        </section>
+      )}
+
       {/* Schedule */}
       {c.schedule && (
         <section className="px-4 sm:px-8 lg:px-12 py-10">
