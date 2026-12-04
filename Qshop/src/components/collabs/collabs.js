@@ -53,7 +53,7 @@ export const COLLABS = {
     endsAt: '2026-11-28T20:00:00+03:00',
     chips: ['Sat 28 Nov 2026', 'Uhuru Park, Nairobi'],
     role: 'UniHive was invited by Red Bull and in the crowd for the third edition of Red Bull Scramboo.',
-    hero: { src: `${SR}/p-01.webp`, alt: 'UniHive at Red Bull Scramboo, Uhuru Park' },
+    hero: { src: `${SR}/recap.webp`, video: `${SR}/recap.mp4`, alt: 'Red Bull Scramboo 2026 recap by UniHive Entertainment' },
     gallery: [
       { src: `${SR}/p-01.webp` },
       { src: `${SR}/v-01.webp`, video: `${SR}/v-01.mp4` },

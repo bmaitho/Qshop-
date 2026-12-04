@@ -25,7 +25,9 @@ export default function CollabPage() {
       <section className="relative overflow-hidden lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:min-h-[72vh]">
         <div className="relative aspect-[4/5] lg:aspect-auto bg-black">
           {c.hero ? (
-            <img src={c.hero.src} alt={c.hero.alt} className="absolute inset-0 w-full h-full object-cover" />
+            c.hero.video
+              ? <video src={c.hero.video} poster={c.hero.src} muted loop autoPlay playsInline preload="metadata" className="absolute inset-0 w-full h-full object-cover" />
+              : <img src={c.hero.src} alt={c.hero.alt} className="absolute inset-0 w-full h-full object-cover" />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center p-8 bg-[radial-gradient(90%_70%_at_30%_20%,rgba(231,198,95,0.35),transparent_60%),radial-gradient(80%_60%_at_80%_90%,rgba(195,18,31,0.5),transparent_60%),#07050a]">
               <p className="hive-display hive-gold-text text-5xl sm:text-7xl font-extrabold leading-[0.95] text-center">{c.name}</p>
