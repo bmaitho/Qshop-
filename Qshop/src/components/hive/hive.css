@@ -240,3 +240,14 @@ video { object-position: 50% 26%; }
 }
 .decembaa-btn { background: linear-gradient(100deg, #ffd166, #ff9f5a) !important; color: #1d0d02 !important; border: 0 !important; }
 .decembaa-script { font-family: 'Pacifico', cursive; }
+
+/* The Buzz page chrome in Decembaa (event cards and posters untouched). */
+.decembaa-buzz {
+  background:
+    radial-gradient(60% 35% at 50% 0%, rgba(255, 138, 92, 0.22), transparent 70%),
+    radial-gradient(45% 35% at 0% 60%, rgba(46, 211, 198, 0.12), transparent 70%),
+    radial-gradient(45% 35% at 100% 90%, rgba(255, 94, 154, 0.12), transparent 70%),
+    var(--bg) !important;
+}
+.decembaa-buzz .services-hero h1 { background: linear-gradient(100deg, #ffd166 0%, #ff9f5a 45%, #ff5e9a 100%) !important; -webkit-background-clip: text !important; background-clip: text !important; }
+.decembaa-buzz .buzz-section-title, .decembaa-buzz h2 { background: linear-gradient(100deg, #ffc44d, #ff7a59 60%, #ff5e9a); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
