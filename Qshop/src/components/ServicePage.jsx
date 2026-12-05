@@ -7,6 +7,7 @@ import UserServiceBookingModal from "./UserServiceBookingModal";
 import Billboard from "./Billboard";
 import { img } from '../utils/ImageUtils';
 import BuzzEvents, { splitEvents } from './buzz/BuzzEvents';
+import { DecembaaLayer } from './hive/HiveTheme';
 
 const PINNED_EVENT_SLUG = 'the-hive-no-going-home';
 
@@ -816,10 +817,13 @@ export default function ServicesPage() {
   return (
     <>
       <style>{styles}</style>
-      <div className="services-root">
+      <div className="services-root decembaa-buzz relative isolate">
+        <DecembaaLayer />
+        <div className="relative z-10">
 
         {/* ── Hero */}
         <div className="services-hero">
+          <p className="decembaa-script" style={{ fontSize: '26px', color: '#ff8a5c', transform: 'rotate(-2deg)', marginBottom: '4px' }}>KE Decembaa ☀️🌴</p>
           <h1>The Buzz</h1>
           <p>Events, experiences and the people who make them — straight from the Hive.</p>
           {/* ── Toggle below subtitle */}
@@ -1145,6 +1149,7 @@ export default function ServicesPage() {
             onClose={() => setCheckoutOpen(false)}
           />
         )}
+        </div>
       </div>
     </>
   );
