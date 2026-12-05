@@ -18,11 +18,11 @@ export const COLLABS = {
     role: 'UniHive is partnering with MCM and METANOIA to bring TILL DAWN 2.0 to the Hive.',
     hero: { src: `${TD}/poster.webp`, alt: 'TILL DAWN 2.0 poster' },
     cta: { label: 'Get your gate ticket on UniHive', href: '/events/till-dawn-2/tickets' },
-    ctaNote: 'Online tickets on Passly are sold out. At the gate, buy through UniHive for KSh 1,000 — create your account, pay with M-Pesa, show your pass. All sales final.',
+    ctaNote: 'Online tickets on Passly are sold out. At the gate, buy through UniHive: KSh 1,000 single or KSh 1,800 for two — create your account, pay with M-Pesa, show your pass. All sales final.',
     facts: [
       ['When', 'Saturday 5 December 2026, 12PM until 3AM'],
       ['Where', 'Skate City, Diamond Plaza, Parklands, Nairobi'],
-      ['Tickets', 'Passly: sold out. At the gate: KSh 1,000 through UniHive'],
+      ['Tickets', 'Passly: sold out. At the gate on UniHive: KSh 1,000 single · KSh 1,800 duo'],
       ['Entry', 'ID may be checked at the door; alcohol only for those legally allowed to drink'],
     ],
     feature: {
