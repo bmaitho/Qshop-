@@ -1,12 +1,12 @@
-// /gate — the QR at the ticketing desk. Everyone gets a UniHive account,
-// then lands on the Till Dawn gate-ticket checkout.
+// /gate — the QR at the ticketing desk. New people create a UniHive
+// account first, then everyone lands on Home (which leads with Till Dawn).
 import { useEffect } from 'react';
 import { Navigate } from 'react-router-dom';
 import { setAuthDestination } from '../auth/authRedirect';
 
-export const GATE_TICKETS = '/events/till-dawn-2/tickets';
+const AFTER = '/home';
 
 export default function GateEntry({ token }) {
-  useEffect(() => { if (!token) setAuthDestination(GATE_TICKETS); }, [token]);
-  return <Navigate to={token ? GATE_TICKETS : '/auth/signup'} replace />;
+  useEffect(() => { if (!token) setAuthDestination(AFTER); }, [token]);
+  return <Navigate to={token ? AFTER : '/auth/signup'} replace />;
 }
