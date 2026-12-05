@@ -78,7 +78,7 @@ function buildOgHtml({ title, description, image, url, type = 'website' }) {
 
 async function resolve(db, path, query) {
   const url = `${SITE_URL}/${path}${query.item ? `?item=${encodeURIComponent(query.item)}` : query.pack ? `?pack=${encodeURIComponent(query.pack)}` : ''}`;
-  if (path === 'events/till-dawn-2') return { url, title: 'TILL DAWN 2.0 — MCM × METANOIA × UniHive', description: 'Sat 5 Dec, 12PM till 3AM · Skate City, Parklands. Online tickets sold out — gate tickets KSh 1,000 on UniHive.', image: framed('/collabs/till-dawn/poster.webp', 'hive') };
+  if (path === 'events/till-dawn-2') return { url, title: 'TILL DAWN 2.0 — MCM × METANOIA × UniHive', description: 'Sat 5 Dec, 12PM till 3AM · Skate City, Parklands. Online tickets sold out — gate tickets on UniHive: KSh 1,000 single, KSh 1,800 duo.', image: framed('/collabs/till-dawn/poster.webp', 'hive') };
 
   const product = path.match(/^product\/([a-f0-9-]+)$/i);
   if (product) {
