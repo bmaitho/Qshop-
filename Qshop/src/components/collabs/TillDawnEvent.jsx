@@ -30,9 +30,9 @@ const H2 = ({ kicker, children }) => (
 function TicketsButton({ c, ended }) {
   if (ended) return null;
   return (
-    <a href={c.cta.href} target="_blank" rel="noreferrer" className="hive-btn-gold rounded-full px-7 py-4 text-sm font-extrabold inline-flex items-center gap-2">
-      <Ticket className="w-4 h-4" aria-hidden="true" /> Get tickets on Passly <ExternalLink className="w-4 h-4" aria-hidden="true" />
-    </a>
+    <Link to={c.cta.href} className="hive-btn-gold rounded-full px-7 py-4 text-sm font-extrabold inline-flex items-center gap-2">
+      <Ticket className="w-4 h-4" aria-hidden="true" /> {c.cta.label} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+    </Link>
   );
 }
 

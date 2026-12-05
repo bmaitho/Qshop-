@@ -78,7 +78,7 @@ function buildOgHtml({ title, description, image, url, type = 'website' }) {
 
 async function resolve(db, path, query) {
   const url = `${SITE_URL}/${path}${query.item ? `?item=${encodeURIComponent(query.item)}` : query.pack ? `?pack=${encodeURIComponent(query.pack)}` : ''}`;
-  if (path === 'events/till-dawn-2') return { url, title: 'TILL DAWN 2.0 — MCM × METANOIA × UniHive', description: 'Sat 5 Dec, 12PM till 3AM · Skate City, Parklands. Music, a runway model competition with cash prizes, and the city going till dawn. Tickets on Passly.', image: framed('/collabs/till-dawn/poster.webp', 'hive') };
+  if (path === 'events/till-dawn-2') return { url, title: 'TILL DAWN 2.0 — MCM × METANOIA × UniHive', description: 'Sat 5 Dec, 12PM till 3AM · Skate City, Parklands. Online tickets sold out — gate tickets KSh 1,000 on UniHive.', image: framed('/collabs/till-dawn/poster.webp', 'hive') };
 
   const product = path.match(/^product\/([a-f0-9-]+)$/i);
   if (product) {
@@ -169,7 +169,7 @@ async function resolve(db, path, query) {
     }
   }
 
-  if (path === 'collabs/till-dawn') return { url, title: 'TILL DAWN 2.0 — MCM × METANOIA × UniHive', description: 'Sat 5 Dec, 12PM till 3AM · Skate City, Parklands. Music, a runway model competition with cash prizes, and the city going till dawn. Tickets on Passly.', image: framed('/collabs/till-dawn/poster.webp', 'hive') };
+  if (path === 'collabs/till-dawn') return { url, title: 'TILL DAWN 2.0 — MCM × METANOIA × UniHive', description: 'Sat 5 Dec, 12PM till 3AM · Skate City, Parklands. Online tickets sold out — gate tickets KSh 1,000 on UniHive.', image: framed('/collabs/till-dawn/poster.webp', 'hive') };
   if (path === 'collabs/red-bull-scramboo') return { url, title: 'Red Bull Scramboo 2026 — UniHive was there', description: 'Home-made bikes, costumes and a downhill race at Uhuru Park, 28 Nov. Flying Dutch took the title.', image: framed('/collabs/red-bull-scramboo/p-01.webp', 'unihive') };
   if (path === 'collabs/cultur-fm') return { url, title: 'CULTUR FM Nairobi — 808 Masters × UniHive', description: 'CULTUR FM came back to Nairobi, 3–6 Nov 2026: Nairobi Street Kitchen, Networks Padel Village and the Masshouse main night.', image: framed('/collabs/cultur-fm/main-night-6nov.webp', 'hive') };
   if (path === 'hive/siwaka') return { url, title: 'The Siwaka Podcast × UniHive — official media outlet', description: 'On the streets, in the crowd, at every Hive moment. Watch Episode 97 and follow @thesiwakapodcast on TikTok.', image: framed('/media/siwaka/ep97-hive-cover.webp', 'hive') };
