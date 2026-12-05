@@ -35,3 +35,6 @@ export const peekAuthDestination = () => {
 
 export const markHasAccount = () => safeSet(localStorage, HAS_ACCOUNT, 'true');
 export const deviceHasAccount = () => safeGet(localStorage, HAS_ACCOUNT) === 'true';
+
+// Send the person to `path` after they log in or sign up (e.g. a door QR).
+export const setAuthDestination = (path) => safeSet(sessionStorage, POST_LOGIN, path);

@@ -52,6 +52,7 @@ const BrandsAdmin = lazyPage(() => import('./components/admin/BrandsAdmin'));
 const SiwakaPage = lazyPage(() => import('./components/media/SiwakaPage'));
 const CollabPage = lazyPage(() => import('./components/collabs/CollabPage'));
 const TillDawnEvent = lazyPage(() => import('./components/collabs/TillDawnEvent'));
+const GateEntry = lazyPage(() => import('./components/collabs/GateEntry'));
 const SubscriptionPage = lazyPage(() => import('./components/SubscriptionPage'));
 const SellerOrderDetail = lazyPage(() => import('./components/SellerOrderDetail'));
 const BuyerOrders = lazyPage(() => import('./components/BuyerOrders'));
@@ -126,6 +127,7 @@ const AppRoutes = ({ token, setToken }) => {
       <Route path="/hive/booth" element={<HiveBooth />} />
       <Route path="/hive/siwaka" element={<SiwakaPage />} />
       <Route path="/collabs/:slug" element={<CollabPage />} />
+      <Route path="/gate" element={<GateEntry token={token} />} />
       <Route path="/partner" element={<PartnerDashboard />} />
       <Route path="/verify-ticket/:token" element={<VerifyTicket />} />
       <Route path="/staff" element={<StaffScanner />} />

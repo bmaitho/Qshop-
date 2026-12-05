@@ -45,7 +45,7 @@ export default function CollabPage() {
           </div>
           <p className="text-white/75 mt-5 max-w-xl">{c.role}</p>
           <div className="flex flex-wrap gap-3 mt-6">
-            <a href={c.cta.href} target="_blank" rel="noreferrer" className="hive-btn-gold rounded-full px-6 py-3.5 text-sm font-extrabold inline-flex items-center gap-2">
+            <a href={c.cta.href} {...(c.cta.href.startsWith("/") ? {} : { target: "_blank", rel: "noreferrer" })} className="hive-btn-gold rounded-full px-6 py-3.5 text-sm font-extrabold inline-flex items-center gap-2">
               {ended && c.cta.label.startsWith('Get tickets') ? 'See the event' : c.cta.label} <ExternalLink className="w-4 h-4" aria-hidden="true" />
             </a>
             {c.eventPath && <Link to={c.eventPath} className="rounded-full border border-[#e7c65f]/50 px-6 py-3.5 text-sm font-bold text-[#e7c65f] hover:border-[#e7c65f] inline-flex items-center gap-2">Event space <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>}
